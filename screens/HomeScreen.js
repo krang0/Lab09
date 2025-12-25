@@ -4,11 +4,17 @@ import { View, Text, Button, StyleSheet } from 'react-native';
 export default function HomeScreen({ navigation }) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Home Screen</Text>
-      <Button 
-        title="Go to Details" 
-        onPress={() => navigation.navigate('Details')} 
-      />
+      <Text style={styles.text}>Select a Location</Text>
+      <View style={{ gap: 10 }}>
+        <Button
+          title="Go to Paris"
+          onPress={() => navigation.navigate('Details', { place: 'Paris', rating: 5 })}
+        />
+        <Button
+          title="Go to London"
+          onPress={() => navigation.navigate('Details', { place: 'London', rating: 4 })}
+        />
+      </View>
     </View>
   );
 }
